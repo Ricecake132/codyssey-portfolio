@@ -72,6 +72,7 @@ handleScroll();
 
 // IntersectionObserver: threshold 0.2
 if ('IntersectionObserver' in window) {
+  document.documentElement.classList.add('js-reveal');
   const observer = new IntersectionObserver((entries, currentObserver) => {
     entries.forEach((entry) => {
       if (!entry.isIntersecting) return;
