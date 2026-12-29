@@ -16,6 +16,151 @@
 
 [코디세이 웹 미션 구현 및 설계 근거 바로가기](#codyssey-web-mission--나를-소개하는-웹페이지)
 
+## 코디세이 과제 평가 근거 · 15개 항목
+
+[배포 페이지](https://ricecake132.github.io/codyssey-portfolio/) · [HTML](index.html) · [CSS](css/style.css) · **[JavaScript (app.js)](app.js)**
+
+| 항목 | 실제 구현 위치 및 설계 이유 |
+| :--- | :--- |
+| 1. 반응형 | `index.html` viewport, `css/style.css`의 768px·1024px 미디어쿼리 |
+| 2. 다크 모드 | `app.js` — `readTheme()`, `renderTheme()`, `localStorage.getItem()`, `localStorage.setItem()`, `data-theme` 갱신 |
+| 3. UX 인터랙션 | `app.js` — `renderMenu()`, `classList.toggle('active')`, `scrollIntoView()`, `handleScroll()`, `scrollTo()`, IntersectionObserver |
+| 4. API | `app.js` — `loadProjects()`, `renderProjects()`: loading / success / error / empty, 재시도 버튼 |
+| 5. 폼 | `app.js` — `validators`, input 이벤트 즉시 검증, submit 전체 검사, `renderFormField()`, `aria-invalid` |
+| 6. 파일 분리 | `index.html`, `css/style.css`, 루트 `app.js`. HTML의 `<script defer src="app.js"></script>`로 로드 |
+| 7. 시맨틱 HTML | `header`, `nav`, `main`, `section`, `article`, `footer`, 접근성 속성 |
+| 8. CSS 변수 | `:root`의 색상, 폰트, 간격 변수와 다크 모드 재정의 |
+| 9. addEventListener | HTML과 동작을 분리하고 고정 요소에는 한 번만 등록, 동적 필터는 이벤트 위임으로 중복 방지 |
+| 10. DOM | 사용자 이벤트 → 상태 변경 → 필요한 DOM만 갱신 |
+| 11. 비동기 | fetch → await → 응답 검증 → JSON 변환 → 렌더링, try/catch 오류 처리 |
+| 12. 배열 | filter로 저장소 선택, map으로 카드 HTML 생성, forEach로 이벤트 연결 |
+| 13. Flexbox / Grid | Flexbox는 메뉴·버튼의 1차원 정렬, Grid는 카드들의 2차원 행·열 배치에 적합 |
+| 14. STATE | `const state`로 중앙관리하여 UI 일관성을 유지하고 변경된 부분만 렌더링 |
+| 15. 모바일 퍼스트 | **적응 우선·성능 최적화·진입점 단순화**를 위해 작은 화면의 기본 레이아웃을 먼저 설계하고 min-width로 확장 |
+
+### 모바일 퍼스트를 선택한 이유 (#15)
+
+- **적응 우선:** 좁은 화면에서도 핵심 내용과 탐색을 먼저 사용할 수 있도록 1열 콘텐츠와 햄버거 메뉴를 기본으로 설계했습니다.
+- **성능 최적화:** 작은 화면에 핵심 콘텐츠를 우선 배치하고 프로젝트·기관 이미지는 `loading="lazy"`로 초기 이미지 로딩 부담을 줄입니다. 모바일 퍼스트 자체가 CSS 다운로드 크기를 줄이는 것은 아닙니다.
+- **진입점 단순화:** 하나의 모바일 기본 CSS에서 시작하여 `@media(min-width:768px)`와 `@media(min-width:1024px)`로 필요한 화면 배치만 추가합니다. 복잡한 데스크톱 스타일을 모바일용으로 덮어쓸 필요가 줄어듭니다.
+
+### JavaScript 실제 구현 발췌 (#2–#5)
+
+아래는 설명을 위한 가상 코드가 아니라 [app.js](app.js)에 있는 실행 코드의 발췌입니다. 전체 소스는 링크에서 확인할 수 있습니다.
+
+#### #2 다크 모드 · 테마 저장 및 복원
+
+```js
+const readTheme = () => {
+  try { return localStorage.getItem('codyssey-theme') === 'dark' ? 'dark' : 'light'; }
+  catch { return 'light'; }
+};
+const renderTheme = () => {
+  document.documentElement.dataset.theme = state.theme;
+  themeIcon.textContent = state.theme === 'dark' ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', state.theme === 'dark' ? '라이트 모드 켜기' : '다크 모드 켜기');
+};
+themeToggle.addEventListener('click', () => {
+  state.theme = state.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('codyssey-theme', state.theme); } catch { /* Keep theme working if storage is blocked. */ }
+  renderTheme();
+});
+renderTheme();
+```
+
+#### #3 햄버거와 스크롤
+
+```js
+const renderMenu = () => {
+  navLinks.classList.toggle('active', state.menuOpen);
+  menuToggle.setAttribute('aria-expanded', String(state.menuOpen));
+  menuToggle.setAttribute('aria-label', state.menuOpen ? '메뉴 닫기' : '메뉴 열기');
+};
+menuToggle.addEventListener('click', () => {
+  state.menuOpen = !state.menuOpen;
+  renderMenu();
+});
+const handleScroll = () => {
+  if (window.scrollY >= 60) header.classList.add('scrolled');
+  else header.classList.remove('scrolled');
+  if (window.scrollY >= 300) scrollTopButton.classList.add('visible');
+  else scrollTopButton.classList.remove('visible');
+};
+window.addEventListener('scroll', handleScroll, { passive: true });
+scrollTopButton.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+handleScroll();
+```
+
+#### #4 API 호출과 상태 변경
+
+```js
+const loadProjects = async () => {
+  state.projectStatus = 'loading';
+  renderProjects();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal });
+    if (!response.ok) throw new Error(`GitHub API ${response.status}`);
+    const data = await response.json();
+    if (!Array.isArray(data)) throw new Error('Unexpected GitHub response');
+    // 공개 저장소 최대 100개 표시. 포크는 제외해 본인의 프로젝트 위주로 보여줌.
+    state.projects = data.filter(({ fork, archived }) => !fork && !archived);
+    state.projectStatus = state.projects.length ? 'success' : 'empty';
+    state.projectFilter = 'All';
+    renderFilters();
+  } catch (error) {
+    console.error('GitHub repositories could not be loaded:', error);
+    state.projectStatus = 'error';
+  } finally {
+    clearTimeout(timeout);
+  }
+  renderProjects();
+};
+```
+
+#### #5 폼 유효성 검사와 즉시 피드백
+
+```js
+const validators = {
+  name: (value) => value.trim() ? '' : '이름을 입력해 주세요.',
+  email: (value) => !value.trim() ? '이메일을 입력해 주세요.' : /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value.trim()) ? '' : '올바른 이메일 형식으로 입력해 주세요.',
+  message: (value) => value.trim() ? '' : '메시지를 입력해 주세요.'
+};
+const renderFormField = (name) => {
+  const input = form.elements.namedItem(name);
+  const error = document.querySelector(`#${name}-error`);
+  error.textContent = state.formErrors[name];
+  input.setAttribute('aria-invalid', String(Boolean(state.formErrors[name])));
+};
+['name', 'email', 'message'].forEach((name) => {
+  const input = form.elements.namedItem(name);
+  input.addEventListener('input', () => {
+    state.formErrors[name] = validators[name](input.value);
+    renderFormField(name);
+    document.querySelector('#form-feedback').textContent = '';
+    document.querySelector('#form-feedback').classList.remove('success');
+  });
+});
+form.addEventListener('submit', (event) => {
+  event.preventDefault();
+  const fields = ['name', 'email', 'message'];
+  fields.forEach((name) => {
+    state.formErrors[name] = validators[name](form.elements.namedItem(name).value);
+    renderFormField(name);
+  });
+  const feedback = document.querySelector('#form-feedback');
+  const invalid = fields.find((name) => state.formErrors[name]);
+  feedback.classList.toggle('success', !invalid);
+  if (invalid) {
+    feedback.textContent = '입력 내용을 다시 확인해 주세요.';
+    form.elements.namedItem(invalid).focus();
+    return;
+  }
+  feedback.textContent = '입력값 검증에 성공했습니다! 이 실습용 폼은 실제 메시지를 전송하지 않습니다. 이메일 링크로 연락해 주세요.';
+});
+```
+
 ## About Me · 김한강
 
 경남대학교 경찰학과에서 범죄예방과 공공안전을 공부하고 있습니다. 경찰서 인턴과 현장 조사에서 발견한 문제를 데이터 분석, 공간정보(GIS), 인공지능 및 웹 기술을 활용해 해결하는 데 관심이 있습니다.
@@ -483,14 +628,14 @@
 
 #### 1. 이벤트 연결 — `addEventListener`를 사용하는 이유
 
-HTML에 `onclick` 같은 인라인 이벤트를 넣지 않고, `js/main.js`에서 `addEventListener()`로 연결했습니다. HTML은 문서 구조를, JavaScript는 동작을 담당하도록 분리하기 위해서입니다. 같은 요소의 기존 이벤트 처리기를 덮어쓰지 않고 여러 이벤트 유형을 독립적으로 처리할 수 있어 기능을 추가하거나 수정하기도 쉽습니다.
+HTML에 `onclick` 같은 인라인 이벤트를 넣지 않고, `app.js`에서 `addEventListener()`로 연결했습니다. HTML은 문서 구조를, JavaScript는 동작을 담당하도록 분리하기 위해서입니다. 같은 요소의 기존 이벤트 처리기를 덮어쓰지 않고 여러 이벤트 유형을 독립적으로 처리할 수 있어 기능을 추가하거나 수정하기도 쉽습니다.
 
-- `<script defer src="js/main.js">`로 DOM 파싱 후 스크립트를 실행합니다. 테마 버튼, 햄버거 버튼, 스크롤, 폼 이벤트는 초기 실행 시 각각 한 번 등록합니다.
+- `<script defer src="app.js">`로 DOM 파싱 후 스크립트를 실행합니다. 테마 버튼, 햄버거 버튼, 스크롤, 폼 이벤트는 초기 실행 시 각각 한 번 등록합니다.
 - 렌더링 함수 안에서 고정 요소의 리스너를 반복 등록하지 않습니다. 특히 언어 필터는 부모 요소 `#project-filters`에 클릭 리스너를 한 번 등록하는 **이벤트 위임** 방식입니다. `event.target.closest('[data-filter]')`로 누른 버튼을 찾으므로 필터 버튼의 DOM이 다시 만들어져도 리스너를 중복 등록할 필요가 없습니다.
 - API 오류 화면의 '다시 시도' 버튼은 새로 생성될 때만 리스너를 연결합니다. 다음 렌더링에서 기존 오류 영역을 비워 이전 버튼과 리스너가 함께 제거됩니다.
 - 스크롤 리스너는 `{ passive: true }`로 등록하고, IntersectionObserver는 한 번 나타난 요소를 `unobserve()`하여 불필요한 반복 관찰을 줄입니다.
 
-`js/main.js`의 이벤트 위임 코드:
+`app.js`의 이벤트 위임 코드:
 
 ```js
 projectFilters.addEventListener('click', (event) => {
@@ -514,7 +659,7 @@ projectFilters.addEventListener('click', (event) => {
 
 #### 3. STATE — 상태관리 객체를 중앙에서 관리하는 이유
 
-`js/main.js`의 `const state` 객체가 테마, 모바일 메뉴, API 데이터와 요청 상태, 언어 필터, 입력 검증 결과를 중앙에서 관리합니다.
+`app.js`의 `const state` 객체가 테마, 모바일 메뉴, API 데이터와 요청 상태, 언어 필터, 입력 검증 결과를 중앙에서 관리합니다.
 
 | 상태 속성 | 관리 대상 | 갱신 함수 |
 | :--- | :--- | :--- |
@@ -544,7 +689,7 @@ projectFilters.addEventListener('click', (event) => {
 
 ### 동작 흐름과 화면 예시
 
-- **초기 테마:** DOM 파싱 이후 `main.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`으로 `data-theme`와 버튼 아이콘을 갱신합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
+- **초기 테마:** DOM 파싱 이후 `app.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`으로 `data-theme`와 버튼 아이콘을 갱신합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
 - **시맨틱 HTML과 접근성:** `header`, `nav`, `main`, `section`, `article`, `footer`로 문서의 구조와 역할을 명시해 보조 기술과 탐색에 도움이 되도록 했습니다. 본문 바로가기 링크, 메뉴의 `aria-expanded`, 필터의 `aria-pressed`, 폼의 `aria-invalid`, 오류·상태 영역의 `aria-live`로 현재 상태를 전달합니다.
 - **CSS 변수:** `:root`에서 `--bg`와 `--surface`는 배경·카드, `--text`와 `--muted`는 본문·보조 글자, `--brand`는 강조 색상, `--font`는 글꼴을 의미하도록 역할별로 이름을 지정했습니다. 다크 모드는 `[data-theme="dark"]`에서 색상 변수만 재정의하므로 개별 카드의 색상을 중복 관리하지 않아도 됩니다.
 - **부드러운 스크롤:** 메뉴 링크 클릭 시 `scrollIntoView()`로 해당 구역에 이동하고 메뉴를 닫습니다. 스크롤 60px부터 헤더 배경이 변경되고 300px부터 상단 이동 버튼을 표시합니다. 화면에 들어온 요소는 IntersectionObserver가 감지해 `.visible`을 추가합니다.
@@ -581,8 +726,7 @@ codyssey-portfolio/
 ├── index.html          # 시맨틱 구조와 콘텐츠
 ├── css/
 │   └── style.css       # 디자인, 반응형, 다크 모드
-├── js/
-│   └── main.js         # 이벤트, STATE, DOM 렌더링, GitHub API 및 폼 검증
+├── app.js              # 이벤트, STATE, DOM 렌더링, GitHub API 및 폼 검증
 ├── images/
 │   └── favicon.svg     # 브라우저 탭 아이콘
 ├── screenshots/        # 제출용 실제 배포 화면
