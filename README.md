@@ -193,7 +193,7 @@
 | 항목 | 내용 |
 | :--- | :--- |
 | GitHub 저장소 | [Ricecake132/codyssey-portfolio](https://github.com/Ricecake132/codyssey-portfolio) |
-| GitHub Pages | [웹페이지 주소](https://ricecake132.github.io/codyssey-portfolio/) (배포 완료 후 접속 확인 필요) |
+| GitHub Pages | [웹페이지 주소](https://ricecake132.github.io/codyssey-portfolio/) (배포 및 접속 확인 완료) |
 | 사용 기술 | HTML5 · CSS3 · Vanilla JavaScript(ES6+) · GitHub REST API |
 | 제약 | React, Vue, jQuery, Bootstrap, Tailwind CSS 등 외부 프레임워크 미사용 |
 
@@ -250,14 +250,22 @@ VS Code로 폴더를 열고 `index.html`을 **Open with Live Server**로 실행�
 
 ### 화면 캡처 및 제출 확인
 
-배포된 사이트의 **데스크톱, 모바일, 다크 모드** 화면을 캡처하여 README에 추가할 예정입니다.
+배포된 사이트에서 캡처한 실제 화면입니다.
+
+| 데스크톱 | 다크 모드 · GitHub API |
+| :---: | :---: |
+| ![데스크톱 홈 화면](screenshots/desktop.jpg) | ![다크 모드와 GitHub 프로젝트](screenshots/dark.jpg) |
+
+모바일 화면 캡처는 별도 모바일 뷰포트에서 추가 확인이 필요합니다.
 
 - [x] 독립 GitHub 저장소 생성 및 소스 업로드
 - [x] 자기소개 및 과제 구현 설명 README 작성
 - [x] 최근 데이터 분석 프로젝트 3개 추가 (공개용 결과 및 코드 링크)
-- [ ] GitHub Pages 배포 및 접속 확인
-- [ ] 데스크톱·모바일·다크 모드 화면 캡처 추가
-- [ ] Chrome에서 실제 API와 인터랙션 동작 확인
+- [x] GitHub Pages 배포 및 접속 확인
+- [x] 데스크톱·다크 모드 화면 캡처 추가
+- [ ] 모바일 화면 캡처 추가
+- [x] Chrome에서 실제 API, 언어 필터, 다크 모드 설정 유지, 필수 입력 오류 확인
+- [ ] 모바일 햄버거 메뉴 및 API 실패·빈 응답의 브라우저 동작 확인
 
 ---
 
