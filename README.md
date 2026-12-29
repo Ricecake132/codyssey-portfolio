@@ -160,29 +160,113 @@
 | UI/UX 및 웹 | `Figma` · `HTML` · `CSS` · `JavaScript` · `Flask` | 신고서 웹 앱, 프런트엔드 화면 설계 |
 | 개발 환경 | `Visual Studio 2022` · `VS Code` · `Git` · `GitHub` | 코드 작성, 버전 관리 및 협업 |
 
-## Education & Experience · 학력과 경험
+## 학력과 교육
 
-| 기관·활동 | 주요 내용 |
-| :--- | :--- |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="24" alt="경남대학교 로고"> 경남대학교 경찰학과** | 경찰학 전공 · GPA 4.43/4.50 · 전공 석차 1/72 |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-gci.png" width="26" alt=""> 도쿄대학교 마츠오 연구실 GCI World 2026** | Python 데이터 분석·머신러닝 교육 참여 · Home Credit 과제 상위 8% |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-codyssey.png" width="26" alt=""> 코디세이 AI 올인원 과정** | 프로그래밍, Git 협업, 데이터 분석과 AI 서비스 개발 교육 |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="26" alt=""> 경남대학교 피지컬 AI 교육** | 센서 데이터 전처리·장비 이상 탐지·경보 체계 개선 프로젝트 실습 |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-0669a57c69cad6.webp" width="26" alt=""> 남해경찰서 청문감사인권계 인턴** | 2025.07~11 · 민원 및 행정 업무 보조, 우수 실습생 경찰서장 표창 |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-makers.webp" width="26" alt=""> 경남대학교 3D창의공작센터 학생전문메이커** | 2021~2022 · 시제품 설계·제작 및 디지털 장비 사용 교육 |
-| **<img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="26" alt=""> CES 2026 경남대학교 부스 운영·통역** | 해외 방문객 대상 전시 안내와 통역 |
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="44" alt=""></td><td width="890"><strong>경남대학교 경찰학과</strong> &nbsp;·&nbsp; 2021&nbsp;~&nbsp;현재<br>2027년 2월 졸업 예정 · GPA 4.43/4.50 · 전공 석차 1/72</td></tr>
+</table>
 
-### 주요 수상
+### 특강·비학위 교육
 
-| 연도 | 수상 |
-| :---: | :--- |
-| 2026 | 경남 유니(UNI)-콘(CORN) 아이디어 발굴 경진대회 우수상 |
-| 2026 | CWNU SW-DNA² 챌린지 대학생 AI·SW 경진대회 기술상 |
-| 2025 | 생성형 AI 고급 인재양성 최종 발표회 우수상 |
-| 2025 | 남해경찰서장 표창 (우수 실습생) |
-| 2021 | 경남대학교 창업교육 우수성과 경진대회 총장상 |
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-gci.png" width="35" alt=""></td><td width="890"><strong>도쿄대학교 마츠오 연구실 · GCI World 2026</strong> &nbsp;·&nbsp; 2026.09&nbsp;~&nbsp;현재<br>Python 데이터 분석과 머신러닝을 수강하고 있습니다.<br>GCI 과정의 Kaggle Home Credit 과제에서 상위 8%를 기록했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-codyssey.png" width="35" alt=""></td><td width="890"><strong>코디세이 AI 올인원 과정 교육생 선발</strong> &nbsp;·&nbsp; 2026<br>Python으로 프로그래밍하고 Git으로 협업하는 방법을 배웁니다.<br>팀 프로젝트에서는 데이터 분석과 머신러닝을 활용해 AI 서비스를 개발합니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="44" alt=""></td><td width="890"><strong>경남대학교 피지컬 AI 교육</strong> &nbsp;·&nbsp; 2026<br>센서 데이터 전처리·장비 이상 탐지·경보 체계 개선 프로젝트 실습</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/pusan-emblem.svg" width="36" alt=""></td><td width="890"><strong>부산대학교 R-School · CSI: PNU &amp; NFS</strong> &nbsp;·&nbsp; 2025<br>법의학, DNA 분석과 현장 증거 감정 실무 과정을 이수했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-0669a57c69cad6.webp" width="35" alt=""></td><td width="890"><strong>경찰청 데이터 분석 교육</strong> &nbsp;·&nbsp; 2025<br>경찰청 자료와 유동인구를 활용해 범죄 유형별 위험지수를 설계했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-factory-ai.webp" width="42" alt=""></td><td width="890"><strong>Smart Factory를 위한 인공지능 중급과정</strong> &nbsp;·&nbsp; 2021.09.13&nbsp;~&nbsp;2021.11.12<br>한국에이아이블록체인융합원에서 스마트팩토리 데이터 처리와 AI 실습 과정 160시간을 이수했습니다.</td></tr>
+</table>
 
-전체 연구, 경력, 수상 및 자격 내역은 [연구 포트폴리오](https://ricecake132.github.io/Portfolio/)에서 확인할 수 있습니다.
+### 해외 교육·단기 연수
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/japan.png" width="35" alt=""></td><td width="890"><strong>일본 외무성 JENESYS 한국청년방일단(대학생) 선발</strong> &nbsp;·&nbsp; 2026.12<br><a href="https://www.busan.kr.emb-japan.go.jp/itpr_ko/11_000001_00368.html">주부산일본국총영사관 모집</a> · 2027년 1월 13일부터 19일까지 방일 예정입니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-bc078831821152.webp" width="35" alt=""></td><td width="890"><strong>홍광과학기술대학</strong> &nbsp;·&nbsp; 2026.08<br>대만 타이중 · 언어문화 연수</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-yamaguchi.jpg" width="35" alt=""></td><td width="890"><strong>야마구치현립대학</strong> &nbsp;·&nbsp; 2025.06&nbsp;~&nbsp;2025.07<br>일본 야마구치 · 일본어·문화 연수</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-f814184f508bd5.png" width="35" alt=""></td><td width="890"><strong>St Edmund’s Catholic School</strong> &nbsp;·&nbsp; 2016&nbsp;~&nbsp;2017<br>영국 포츠머스 · 중등과정</td></tr>
+</table>
+
+## 경력과 활동
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/bpam.png" width="46" alt=""></td><td width="890"><strong>부산국제공연예술마켓(BPAM) 비파머즈 · 일본어·영어 통역</strong> &nbsp;·&nbsp; 2026.10.03&nbsp;~&nbsp;10.04<br>공연예술가와 기업 담당자, 해외 문화예술기관 관계자의 일대일 미팅을 주선했습니다.<br>미팅 현장에서 일본어와 영어로 통역했습니다. <a href="https://www.bpam.kr/board/newsko/read/67">비파머즈 안내</a></td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-0669a57c69cad6.webp" width="35" alt=""></td><td width="890"><strong>남해경찰서 청문감사인권계 인턴</strong> &nbsp;·&nbsp; 2025.07&nbsp;~&nbsp;2025.11<br>정보공개 청구와 고소·고발장 작성을 보조하고 과태료 및 행정처분 업무를 지원했습니다.<br>우수 실습생으로 남해경찰서장 표창을 받았습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-1f4ce9a624876b.webp" width="35" alt=""></td><td width="890"><strong>대한민국 공군 제35전대 군견병·분대장</strong> &nbsp;·&nbsp; 2023.04&nbsp;~&nbsp;2025.01<br>대통령 전용기 경호 및 해외귀빈 수송임무 전담</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-makers.webp" width="35" alt=""></td><td width="890"><strong>경남대학교 3D창의공작센터 학생전문메이커</strong> &nbsp;·&nbsp; 2021.05&nbsp;~&nbsp;2022.12<br>외부 의뢰 시제품을 설계·제작하고 3D 프린터와 레이저 커팅기 사용법을 교육했습니다. <a href="https://ricecake132.github.io/Portfolio/#cad-works">설계 작업</a></td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/kyungnam-emblem.svg" width="44" alt=""></td><td width="890"><strong>CES 2026 경남대학교 부스 운영·통역</strong> &nbsp;·&nbsp; 2026.01<br>미국 라스베이거스에서 4일간 해외 방문객에게 전시 내용을 안내하고 통역을 맡았습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-pipc.png" width="35" alt=""></td><td width="890"><strong>개인정보보호위원회 대학생기자단 3·4기</strong> &nbsp;·&nbsp; 2025.03&nbsp;~&nbsp;현재<br>개인정보 보호 정책과 AI에 관한 기사를 쓰고 개인정보보호 모의재판 경연대회를 취재했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-science.webp" width="35" alt=""></td><td width="890"><strong>경남대학교 과학영재교육원 조교</strong> &nbsp;·&nbsp; 2022.03&nbsp;~&nbsp;2023.01<br>초·중등 융합과학반의 수업과 실험을 보조하고 교재 제작과 행사 운영을 맡았습니다.</td></tr>
+</table>
+
+### 위원회·사회공헌
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-rehabilitation.webp" width="35" alt=""></td><td width="890"><strong>법무부 법무보호위원</strong> &nbsp;·&nbsp; 2025.03.01&nbsp;위촉<br>한국법무보호복지공단 경남지부 대학생위원회에서 활동했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-cyber-police.webp" width="35" alt=""></td><td width="890"><strong>경상남도경찰청 사이버명예경찰</strong> &nbsp;·&nbsp; 2025&nbsp;~&nbsp;2026</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-6c32def2c628b7.png" width="35" alt=""></td><td width="890"><strong>국제치안산업대전 품평위원</strong> &nbsp;·&nbsp; 2025<br>KPEX 2025에 출품된 치안 장비와 기술을 평가했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-forvictim.webp" width="35" alt=""></td><td width="890"><strong>범죄피해자지원동아리 ForVictim 회장</strong> &nbsp;·&nbsp; 2021&nbsp;~&nbsp;2023<br>블랙닷과 Signal for Help 캠페인을 기획하고 <a href="https://ricecake132.github.io/Portfolio/#iot">스마트 호신키링</a> 시제품을 제작해 보급했습니다.</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-law.svg" width="35" alt=""></td><td width="890"><strong>법무법인 서포터즈</strong> &nbsp;·&nbsp; 2022&nbsp;~&nbsp;2023<br>법무법인 JK(2022년) · 법무법인 창비(2023년)</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-un-peace.webp" width="42" alt=""></td><td width="890"><strong>유엔평화기념관 글로벌 서포터즈 7기</strong> &nbsp;·&nbsp; 2021<br>교육 행사와 국제 교류·봉사 활동에 참여했습니다.</td></tr>
+</table>
+
+### 봉사활동
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-volunteer.svg" width="35" alt=""></td><td width="890"><strong>1365 인증 봉사활동 16회 · 79시간</strong> &nbsp;·&nbsp; 2022.10.06&nbsp;~&nbsp;2026.10.04</td></tr>
+</table>
+
+| 기관 및 활동 | 횟수 | 시간 |
+|:---|---:|---:|
+| **부산문화재단**<br>부산국제공연예술마켓 사전교육 2시간, 행사 운영 지원·통역 13시간 | 3회 | 15시간 |
+| **한국법무보호복지공단 경남지부**<br>사무행정 보조 | 4회 | 16시간 |
+| **경상남도자원봉사센터**<br>행사 지원, 흔들의자 제작, 봉사 교육 | 6회 | 32시간 |
+| **마산함안의령범죄피해자지원센터**<br>피해자 보호·지원 제도 홍보, 유공자 표창 행사 지원 | 3회 | 16시간 |
+
+## 수상과 표창
+
+| 연도 | 수상·표창 내역 · 총 13건 |
+|:---:|:---|
+| 2026 | **제2회 유니버설 가구 디자인 개발 최종 발표회 장려상**<br>[이동식 롤탑 테이블](https://blog.naver.com/world3600/224516551239) · 경남대학교·㈜월드퍼니처 |
+| 2026 | **고교-대학 연계 차세대 미래차 및 UAM 쿼드콥터 실무 경진대회 장려상**<br>[경남대학교 지역교육지원센터장상](https://www.hansbiz.co.kr/news/articleView.html?idxno=889750) |
+| 2026 | **경남 앵커사업단 연계 유니(UNI)-콘(CORN) 아이디어 발굴 경진대회 우수상**<br>CRIMELESS · 지역 뉴스 보도량 변화 분석 서비스 |
+| 2026 | **CWNU SW-DNA² 챌린지 대학생 AI·SW 경진대회 기술상**<br>[챙기고](https://github.com/He6venly/CWNU_SWDNA9) · 국립창원대학교 SW중심대학사업단 |
+| 2026 | **G-STAR 글로컬 대장정 최우수상** · 한국창업교육협의회장상 |
+| 2025 | **융합 일머리사관학교 경진대회 대상** · 경남대 RISE사업단 |
+| 2025 | **남해경찰서장 표창** · 우수 실습생 |
+| 2025 | **상반기 학생전문메이커 프로그램 우수상** |
+| 2025 | **생성형 AI 고급 인재양성 최종 발표회 우수상** · [Safe Reporter](https://ricecake132.github.io/Portfolio/#theft-report) · 경남대 RISE사업단 |
+| 2023 | **창원지방검찰청 마산지청 범죄피해자지원센터 이사장 표창** |
+| 2022 | **스타트업 피칭 경진대회 장려상** · LINC 3.0 |
+| 2021 | **창업교육 우수성과 경진대회 총장상** · 스마트 호신키링 · 경남대학교 |
+| 2021 | **창업노마드 캠프 & 아이디어 경진대회 우수상** |
+
+## 자격과 어학
+
+### 데이터·AI 및 전문 자격
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-kdata.png" width="42" alt=""></td><td width="890"><strong>데이터분석 준전문가(ADsP)</strong> &nbsp;·&nbsp; 2024.09<br>한국데이터산업진흥원</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-e57b489da3a4d4.png" width="35" alt=""></td><td width="890"><strong>AWS Certified AI Practitioner</strong> &nbsp;·&nbsp; 2025.11<br>Amazon Web Services · 2028년 11월 만료</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-analytics.svg" width="42" alt=""></td><td width="890"><strong>Google Analytics 자격증</strong> &nbsp;·&nbsp; 2025.11<br>Google</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-hrdk.png" width="35" alt=""></td><td width="890"><strong>3D프린터운용기능사</strong> &nbsp;·&nbsp; 2025.12<br>한국산업인력공단</td></tr>
+</table>
+
+### 기타 자격
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-maekyung.gif" width="42" alt=""></td><td width="890"><strong>매경TEST 우수</strong> &nbsp;·&nbsp; 2024.12<br>매일경제신문사</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-tesat.png" width="42" alt=""></td><td width="890"><strong>TESAT 3급</strong> &nbsp;·&nbsp; 2024.11<br>한국경제신문사</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-ea2cb042910671.png" width="35" alt=""></td><td width="890"><strong>군견훈련사 2급</strong> &nbsp;·&nbsp; 2024.11<br>대한민국 공군</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-ca82a63d8f7497.jpg" width="35" alt=""></td><td width="890"><strong>제한무선통신사</strong> &nbsp;·&nbsp; 2024.04<br>한국방송통신전파진흥원</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-gtq.png" width="42" alt=""></td><td width="890"><strong>GTQ포토샵 2급</strong> &nbsp;·&nbsp; 2015.12.18<br>한국생산성본부</td></tr>
+</table>
+
+### 수료·어학
+
+<table>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/photo-86dfc5192d39dc.webp" width="35" alt=""></td><td width="890"><strong>Google AI Essentials 수료</strong> &nbsp;·&nbsp; 2025.08<br>Google</td></tr>
+<tr><td width="68" align="center" valign="middle"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/readme/v22-toeic.svg" width="42" alt=""></td><td width="890"><strong>TOEIC 915점</strong> &nbsp;·&nbsp; 2025.11.09<br>듣기 480점 · 읽기 435점 · YBM 한국 TOEIC 위원회</td></tr>
+</table>
 
 ---
 
