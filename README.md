@@ -44,6 +44,10 @@
 - **성능 최적화:** 작은 화면에 핵심 콘텐츠를 우선 배치하고 프로젝트·기관 이미지는 `loading="lazy"`로 초기 이미지 로딩 부담을 줄입니다. 모바일 퍼스트 자체가 CSS 다운로드 크기를 줄이는 것은 아닙니다.
 - **진입점 단순화:** 하나의 모바일 기본 CSS에서 시작하여 `@media(min-width:768px)`와 `@media(min-width:1024px)`로 필요한 화면 배치만 추가합니다. 복잡한 데스크톱 스타일을 모바일용으로 덮어쓸 필요가 줄어듭니다.
 
+### 실제 동작 증거 (#2–#5)
+
+[다크 모드·API 성공](screenshots/api-success-current.jpg) · [모바일 화면](screenshots/mobile.jpg) · [햄버거 메뉴](screenshots/menu.jpg) · [로딩](screenshots/loading.jpg) · [403 오류](screenshots/error.jpg) · [빈 응답](screenshots/empty.jpg) · [폼 오류](screenshots/form-errors-current.jpg) · [폼 성공](screenshots/form-success-current.jpg)
+
 ### JavaScript 실제 구현 발췌 (#2–#5)
 
 아래는 설명을 위한 가상 코드가 아니라 [js/app.js](js/app.js)에 있는 실행 코드의 발췌입니다. 전체 소스는 링크에서 확인할 수 있습니다.
@@ -753,24 +757,34 @@ VS Code로 폴더를 열고 `index.html`을 **Open with Live Server**로 실행�
 
 [검증 페이지](https://ricecake132.github.io/codyssey-portfolio/tests/verification.html)에서 모바일 너비 390px로 동일한 포트폴리오를 띄워 햄버거 메뉴, 앵커, 스크롤 탑, 헤더 상태를 확인할 수 있습니다. API 예외 검증은 테스트 iframe에만 403·빈 배열·지연 응답을 주입하며, 본체의 GitHub API 코드는 그대로 유지합니다. 테스트 페이지와 스크립트는 `tests/`에 별도로 두었습니다.
 
-### 화면 캡처 및 제출 확인
+### 실제 화면 캡처 및 제출 확인
 
-배포된 사이트에서 캡처한 실제 화면입니다. 데스크톱 홈과 다크 모드의 GitHub API 성공 상태를 확인할 수 있습니다. 아래 상태별 UI 문구는 구현 코드에 근거하며, 별도 모바일 및 실패·빈 응답 화면 캡처는 추가 확인이 필요합니다.
+2026-12-29 Chrome에서 배포된 포트폴리오를 확인했습니다. 모바일은 폭 390px의 브라우저 iframe으로 실제 HTML·CSS·JavaScript를 실행한 화면입니다. API 로딩·403 오류·빈 배열 화면은 테스트 전용 응답으로 재현했으며, 실제 운영 API의 성공 화면과 구분합니다.
 
-| 데스크톱 | 다크 모드 · GitHub API |
+| 데스크톱 | 모바일 (390px) | 다크 모드 |
+| :---: | :---: | :---: |
+| ![데스크톱 홈](screenshots/desktop.jpg) | ![모바일 홈](screenshots/mobile.jpg) | ![다크 모드 GitHub API 성공](screenshots/api-success-current.jpg) |
+
+| 햄버거 메뉴 | API 로딩 (지연 응답 테스트) | API 오류 (403 테스트) | API 빈 배열 테스트 |
+| :---: | :---: | :---: | :---: |
+| ![모바일 메뉴 열기](screenshots/menu.jpg) | ![로딩 안내](screenshots/loading.jpg) | ![403 오류 및 재시도](screenshots/error.jpg) | ![빈 결과](screenshots/empty.jpg) |
+
+| 폼 오류 안내 | 정상 입력 후 검증 성공 |
 | :---: | :---: |
-| ![데스크톱 홈 화면](screenshots/desktop.jpg) | ![다크 모드와 GitHub 프로젝트](screenshots/dark.jpg) |
-
-모바일 화면 캡처는 별도 모바일 뷰포트에서 추가 확인이 필요합니다.
+| ![폼 오류 화면](screenshots/form-errors-current.jpg) | ![폼 검증 성공](screenshots/form-success-current.jpg) |
 
 - [x] 독립 GitHub 저장소 생성 및 소스 업로드
+- [x] `index.html`, `css/style.css`, `js/app.js`, `images/` 역할 분리
+- [x] 모든 HTML 이미지의 alt 값 확인
 - [x] 자기소개 및 과제 구현 설명 README 작성
-- [x] 최근 데이터 분석 프로젝트 3개 추가 (공개용 결과 및 코드 링크)
 - [x] GitHub Pages 배포 및 접속 확인
-- [x] 데스크톱·다크 모드 화면 캡처 추가
-- [ ] 모바일 화면 캡처 추가
-- [x] Chrome에서 실제 API, 언어 필터, 다크 모드 설정 유지, 필수 입력 오류 확인
-- [ ] 모바일 햄버거 메뉴 및 API 실패·빈 응답의 브라우저 동작 확인
+- [x] 데스크톱·모바일·다크 모드 화면 캡처 추가
+- [x] Chrome에서 실제 API, 언어 필터, 다크 모드 설정 유지, 필수 입력 오류 및 정상 입력 확인
+- [x] 390px 모바일 뷰포트의 햄버거 메뉴 열기·닫기 확인
+- [x] API 로딩, 테스트용 403 오류, 재시도, 빈 배열의 UI 확인
+
+[동작 검증 페이지](https://ricecake132.github.io/codyssey-portfolio/tests/verification.html)에서 모바일 및 API 예외 상황을 직접 재현할 수 있습니다. 실제 휴대기기가 아닌 Chrome의 모바일 폭 프레임을 이용했습니다.
+
 
 ---
 

@@ -22,6 +22,15 @@ const record = (description, ok, detail='') => {
 };
 const loadFrame = async testCase => {
   mode.textContent = testCase === 'live' ? '실제 모바일 화면 (390px)' : '테스트 응답 · '+testCase+' (운영 API와 분리)';
+  if (testCase === 'live') {
+    await new Promise((resolve,reject)=>{
+      const timeout=setTimeout(()=>reject(new Error('iframe load timeout')),20000);
+      preview.addEventListener('load',()=>{clearTimeout(timeout);resolve();},{once:true});
+      preview.removeAttribute('srcdoc');
+      preview.src=new URL('index.html?verify='+Date.now(),base).href;
+    });
+    return {d:preview.contentDocument,w:preview.contentWindow};
+  }
   const source = await fetch(new URL('index.html',base)).then(res=>{if(!res.ok)throw new Error('HTML '+res.status);return res.text();});
   const html = source.replace('<head>','<head><base href="'+base.href+'">').replace('<script defer src="js/app.js"></script>',(testCase==='live'?'':'<script src="tests/api-fixture.js?case='+testCase+'"></script>')+'<script defer src="js/app.js"></script>');
   // srcdoc retains the actual document layout; test fixture is only injected into this isolated frame.
@@ -54,6 +63,7 @@ run.addEventListener('click',async()=>{
     await until(()=>w.scrollY>=300&&q(d,'#scroll-top').classList.contains('visible'),'상단 버튼 미표시');
     assert(!links.classList.contains('active'),'링크 클릭 후 메뉴 닫기 실패');
     assert(q(d,'#site-header').classList.contains('scrolled'),'헤더 스타일 변경 실패');
+    await until(()=>Math.abs(q(d,'#contact').getBoundingClientRect().top)<180,'앵커 이동 실패');
     q(d,'#scroll-top').click();await until(()=>w.scrollY<10,'상단 이동 실패');
     record('앵커·상단 버튼·헤더 스타일 변경',true);
   }catch(e){record('모바일 인터랙션',false,e.message);}
