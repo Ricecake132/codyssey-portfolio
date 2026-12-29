@@ -29,6 +29,41 @@
 
 ## Selected Projects · 대표 연구와 개발
 
+### 최근 데이터 분석 프로젝트
+
+#### 성동구 도시 센서 이상 탐지
+
+센서 76대의 일주일 기록에서 고정값, 결측, 기록률, 기온 편차를 분석하고 장비 이상과 환경·수집망 문제를 구분했습니다.
+
+**경보 개선안 사후 적용: 1,636건 → 27건 (98.35% 감소). 실제 고장 탐지 정확도는 미검증.**
+
+![센서 습도 변화 및 경보 추이 그래프](https://raw.githubusercontent.com/Ricecake132/seongdong-sensor-monitoring/main/assets/Seongdong_Sensor_Humidity_2026-11-30_to_12-06.png)
+
+`Python` · `Pandas` · `Matplotlib` · [분석 결과 및 코드](https://github.com/Ricecake132/seongdong-sensor-monitoring)
+
+#### 전국·경남 범죄 발생률 분석
+
+2023년 경찰청 공개 통계와 주민등록인구를 결합해 지역별 발생률과 범죄 유형별 구성비를 비교하고 대화형 지도를 제작했습니다.
+
+**전국 17개 시·도 및 경남 18개 시·군 비교 · 범죄 유형 38개**
+
+![경남 시군별 범죄 발생률과 발생 건수 비교](https://raw.githubusercontent.com/Ricecake132/korea-crime-heatmap/main/figures/gyeongnam_rate.png)
+
+`Python` · `공공데이터` · `GIS` · [분석 결과 및 코드](https://github.com/Ricecake132/korea-crime-heatmap)
+
+#### 교통안전 데이터 분석
+
+교육용 음주운전 적발 기록과 공개 교통안전 통계를 정리해 요일별 시간대 분포, 교통사고 지표 및 경찰관서 구성비를 비교했습니다.
+
+**개별 기록과 관서 주소 제외 · 공개용 집계 그래프만 제공**
+
+![요일 집단별 시간대와 연령대별 적발 비중 집계 그래프](https://raw.githubusercontent.com/Ricecake132/korea-crime-heatmap/main/traffic-safety/figures/dui-2024.png)
+
+`Python` · `Pandas` · `데이터 시각화` · [분석 결과 및 코드](https://github.com/Ricecake132/korea-crime-heatmap/tree/main/traffic-safety)
+
+
+---
+
 ### 창원시 뉴스 분석과 112 신고 예측 연구
 
 **Python · 텍스트 분석 · 공간 시각화 | CRIMELESS 팀장**
@@ -119,7 +154,7 @@
 
 | 분야 | 기술·도구 | 활용 경험 |
 | :--- | :--- | :--- |
-| 데이터 분석 | `Python` · `NLP` | 지역 뉴스 보도량, 연관어 분석 |
+| 데이터 분석 | `Python` · `Pandas` · `Matplotlib` · `NLP` | 센서 이상 탐지, 공공통계 시각화, 지역 뉴스 분석 |
 | 공간 데이터 | `QGIS` · `AutoCAD` | 수치지도 편집, 공간 시각화 |
 | 3D 설계·제작 | `Rhino` · `Inventor` · 3D 프린터 | 지형 모형과 시제품 제작 |
 | UI/UX 및 웹 | `Figma` · `HTML` · `CSS` · `JavaScript` · `Flask` | 신고서 웹 앱, 프런트엔드 화면 설계 |
@@ -219,6 +254,7 @@ VS Code로 폴더를 열고 `index.html`을 **Open with Live Server**로 실행�
 
 - [x] 독립 GitHub 저장소 생성 및 소스 업로드
 - [x] 자기소개 및 과제 구현 설명 README 작성
+- [x] 최근 데이터 분석 프로젝트 3개 추가 (공개용 결과 및 코드 링크)
 - [ ] GitHub Pages 배포 및 접속 확인
 - [ ] 데스크톱·모바일·다크 모드 화면 캡처 추가
 - [ ] Chrome에서 실제 API와 인터랙션 동작 확인

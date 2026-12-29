@@ -98,3 +98,11 @@
 @media(prefers-reduced-motion:reduce){
   .js-reveal .reveal:not(.visible){opacity:1;transform:none}
 }
+
+
+/* Recent data project group: keep long chart labels readable. */
+.work-group-title{font-size:clamp(19px,2.1vw,25px);line-height:1.4;margin:32px 0 18px;letter-spacing:-.5px}
+.previous-work-title{margin-top:48px}
+.recent-work-grid .work-visual{background:#fff}
+.recent-work-grid .work-visual figcaption{background:var(--surface-alt);padding:8px 12px}
+@media(min-width:1024px){.recent-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recent-work-grid .work-visual img{height:220px}}

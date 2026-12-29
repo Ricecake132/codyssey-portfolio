@@ -64,7 +64,7 @@
           <div class="reveal">
             <p class="section-intro">저는 경찰학의 현장 지식과 기술을 결합해 공공안전 문제를 분석하고, 실제 사용자가 활용할 수 있는 서비스를 만드는 것을 목표로 하고 있습니다.</p>
             <p>남해경찰서 인턴으로 근무하며 외국인의 신고서 작성에 어려움이 있다는 것을 발견했고, 이를 다국어 도난신고서 웹 앱 개발로 연결했습니다. 캠퍼스 보행환경 조사와 공간 분석에도 참여했습니다.</p>
-            <p>최근에는 지역 뉴스와 온라인 정보가 112 신고 수요를 예측하는 데 도움이 될 수 있는지 탐구하고 있습니다. 코디세이 AI 올인원 과정을 통해 프로그래밍, Git 협업, 데이터 분석과 웹 개발 역량을 확장하고 있습니다.</p>
+            <p>최근에는 공공데이터로 지역별 범죄 발생률과 교통안전 지표를 분석하고, 도시 센서 기록의 이상 탐지와 경보 개선을 실습했습니다. 지역 뉴스와 온라인 정보가 112 신고 수요 예측에 도움이 될 수 있는지도 탐구하고 있습니다. 코디세이 AI 올인원 과정을 통해 프로그래밍, Git 협업, 데이터 분석과 웹 개발 역량을 확장하고 있습니다.</p>
             <div class="facts" aria-label="학업 및 수상 지표">
               <div><strong>4.43<span>/ 4.50</span></strong><small>학점 (GPA)</small></div>
               <div><strong>1<span>/ 72</span></strong><small>전공 석차</small></div>
@@ -93,7 +93,7 @@
           <p class="section-intro">프로젝트 목적에 따라 데이터 분석, 공간 모델링, 설계 및 웹 개발 도구를 활용합니다.</p>
         </div>
         <div class="skills-grid">
-          <article class="skill-card reveal"><h3>Data &amp; AI</h3><p>지역 뉴스 보도량과 연관어 분석, Python 데이터 분석 및 머신러닝 학습</p><div class="tags"><span>Python</span><span>NLP</span><span>Data Analysis</span></div></article>
+          <article class="skill-card reveal"><h3>Data &amp; AI</h3><p>센서 데이터 전처리와 이상 탐지, 공공통계 시각화, 머신러닝 학습</p><div class="tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span><span>NLP</span></div></article>
           <article class="skill-card reveal"><h3>GIS &amp; Spatial</h3><p>수치지도 편집과 공간 데이터 해석, 안심지도 제작</p><div class="tags"><span>QGIS</span><span>AutoCAD</span></div></article>
           <article class="skill-card reveal"><h3>3D Design &amp; Fabrication</h3><p>지형 모형 및 시제품 설계·제작 경험</p><div class="tags"><span>Rhino</span><span>Inventor</span><span>3D Printing</span></div></article>
           <article class="skill-card reveal"><h3>UI/UX &amp; Web</h3><p>신고서 웹 앱과 사용자 입력 화면 설계, 웹 개발 기초 학습</p><div class="tags"><span>Figma</span><span>HTML</span><span>CSS</span><span>JavaScript</span><span>Flask</span></div></article>
@@ -109,6 +109,43 @@
           <h2 id="work-title" class="section-title">대표 <span class="accent">연구와 개발.</span></h2>
           <p class="section-intro">범죄예방 연구에서 웹 앱 개발까지, 문제를 발견하고 해결하는 과정에서 만든 프로젝트입니다.</p>
         </div>
+        <h3 class="work-group-title">최근 데이터 분석 프로젝트</h3>
+        <div class="work-grid recent-work-grid">
+          <article class="work-card reveal">
+            <figure class="work-visual"><img src="https://raw.githubusercontent.com/Ricecake132/seongdong-sensor-monitoring/main/assets/Seongdong_Sensor_Humidity_2026-11-30_to_12-06.png" alt="센서 습도 변화 및 경보 추이 그래프" loading="lazy"><figcaption>시간대별 습도 및 경보 발생 추이</figcaption></figure>
+            <div class="work-body">
+              <p class="work-category">PHYSICAL AI · DATA ANALYSIS</p>
+              <h3>성동구 도시 센서 이상 탐지</h3>
+              <p>센서 76대의 일주일 기록에서 고정값, 결측, 기록률, 기온 편차를 분석하고 장비 이상과 환경·수집망 문제를 구분했습니다.</p>
+              <p class="work-highlight">경보 개선안 사후 적용: 1,636건 → 27건 (98.35% 감소). 실제 고장 탐지 정확도는 미검증.</p>
+              <div class="tags"><span>Python</span><span>Pandas</span><span>Matplotlib</span></div>
+              <a class="work-link" href="https://github.com/Ricecake132/seongdong-sensor-monitoring" target="_blank" rel="noopener noreferrer">분석 결과와 코드 보기 ↗</a>
+            </div>
+          </article>
+          <article class="work-card reveal">
+            <figure class="work-visual"><img src="https://raw.githubusercontent.com/Ricecake132/korea-crime-heatmap/main/figures/gyeongnam_rate.png" alt="경남 시군별 범죄 발생률과 발생 건수 비교" loading="lazy"><figcaption>경남 18개 시·군의 인구 대비 발생률</figcaption></figure>
+            <div class="work-body">
+              <p class="work-category">PUBLIC DATA · GIS</p>
+              <h3>전국·경남 범죄 발생률 분석</h3>
+              <p>2023년 경찰청 공개 통계와 주민등록인구를 결합해 지역별 발생률과 범죄 유형별 구성비를 비교하고 대화형 지도를 제작했습니다.</p>
+              <p class="work-highlight">전국 17개 시·도 및 경남 18개 시·군 비교 · 범죄 유형 38개</p>
+              <div class="tags"><span>Python</span><span>공공데이터</span><span>GIS</span></div>
+              <a class="work-link" href="https://github.com/Ricecake132/korea-crime-heatmap" target="_blank" rel="noopener noreferrer">분석 결과와 코드 보기 ↗</a>
+            </div>
+          </article>
+          <article class="work-card reveal">
+            <figure class="work-visual"><img src="https://raw.githubusercontent.com/Ricecake132/korea-crime-heatmap/main/traffic-safety/figures/dui-2024.png" alt="요일 집단별 시간대와 연령대별 적발 비중 집계 그래프" loading="lazy"><figcaption>음주운전 적발 기록의 공개용 집계</figcaption></figure>
+            <div class="work-body">
+              <p class="work-category">TRAFFIC SAFETY · DATA ANALYSIS</p>
+              <h3>교통안전 데이터 분석</h3>
+              <p>교육용 음주운전 적발 기록과 공개 교통안전 통계를 정리해 요일별 시간대 분포, 교통사고 지표 및 경찰관서 구성비를 비교했습니다.</p>
+              <p class="work-highlight">개별 기록과 관서 주소 제외 · 공개용 집계 그래프만 제공</p>
+              <div class="tags"><span>Python</span><span>Pandas</span><span>데이터 시각화</span></div>
+              <a class="work-link" href="https://github.com/Ricecake132/korea-crime-heatmap/tree/main/traffic-safety" target="_blank" rel="noopener noreferrer">분석 결과와 코드 보기 ↗</a>
+            </div>
+          </article>
+        </div>
+        <h3 class="work-group-title previous-work-title">주요 연구 및 개발 경험</h3>
         <div class="work-grid">
           <article class="work-card work-featured reveal">
             <figure class="work-visual"><img src="https://raw.githubusercontent.com/Ricecake132/Portfolio/main/assets/images/changwon-news.webp" alt="창원시 지역별 뉴스 보도량 변화와 관련 기사 분석 프로그램 화면" loading="lazy"><figcaption>창원시 뉴스 분석 프로그램</figcaption></figure>

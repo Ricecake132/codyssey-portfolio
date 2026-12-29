@@ -3,8 +3,12 @@
 // 코디세이 미션: 사용자 이벤트 → 상태 변경 → DOM 렌더링
 const GITHUB_USER = 'Ricecake132';
 const API_URL = `https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`;
+const readTheme = () => {
+  try { return localStorage.getItem('codyssey-theme') === 'dark' ? 'dark' : 'light'; }
+  catch { return 'light'; }
+};
 const state = {
-  theme: localStorage.getItem('codyssey-theme') === 'dark' ? 'dark' : 'light',
+  theme: readTheme(),
   menuOpen: false,
   projects: [],
   projectStatus: 'loading', // loading | success | error | empty
@@ -32,7 +36,7 @@ const renderTheme = () => {
 };
 themeToggle.addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
-  localStorage.setItem('codyssey-theme', state.theme);
+  try { localStorage.setItem('codyssey-theme', state.theme); } catch { /* Keep theme working if storage is blocked. */ }
   renderTheme();
 });
 renderTheme();
@@ -46,6 +50,13 @@ const renderMenu = () => {
 menuToggle.addEventListener('click', () => {
   state.menuOpen = !state.menuOpen;
   renderMenu();
+});
+document.addEventListener('keydown', (event) => {
+  if (event.key === 'Escape' && state.menuOpen) {
+    state.menuOpen = false;
+    renderMenu();
+    menuToggle.focus();
+  }
 });
 document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
   anchor.addEventListener('click', (event) => {
@@ -135,8 +146,10 @@ const renderProjects = () => {
 const loadProjects = async () => {
   state.projectStatus = 'loading';
   renderProjects();
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
   try {
-    const response = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' } });
+    const response = await fetch(API_URL, { headers: { Accept: 'application/vnd.github+json' }, signal: controller.signal });
     if (!response.ok) throw new Error(`GitHub API ${response.status}`);
     const data = await response.json();
     if (!Array.isArray(data)) throw new Error('Unexpected GitHub response');
@@ -148,6 +161,8 @@ const loadProjects = async () => {
   } catch (error) {
     console.error('GitHub repositories could not be loaded:', error);
     state.projectStatus = 'error';
+  } finally {
+    clearTimeout(timeout);
   }
   renderProjects();
 };
@@ -178,6 +193,7 @@ const renderFormField = (name) => {
     state.formErrors[name] = validators[name](input.value);
     renderFormField(name);
     document.querySelector('#form-feedback').textContent = '';
+    document.querySelector('#form-feedback').classList.remove('success');
   });
 });
 form.addEventListener('submit', (event) => {
