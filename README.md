@@ -23,7 +23,7 @@
 | 항목 | 실제 구현 위치 및 설계 이유 |
 | :--- | :--- |
 | 1. 반응형 | `index.html` viewport, `css/style.css`의 768px·1024px 미디어쿼리 |
-| 2. 다크 모드 | `js/app.js` — `readTheme()`, `renderTheme()`, `localStorage.getItem()`, `localStorage.setItem()`, `data-theme` 갱신 |
+| 2. 다크 모드 | `js/app.js` — `classList.toggle('dark', isDark)`로 루트 다크 클래스 전환, `data-theme` 동기화, `localStorage.getItem()` / `setItem()`으로 설정 저장·복원 |
 | 3. UX 인터랙션 | `js/app.js` — `renderMenu()`, `classList.toggle('active')`, `scrollIntoView()`, `handleScroll()`, `scrollTo()`, IntersectionObserver |
 | 4. API | `js/app.js` — `loadProjects()`, `renderProjects()`: loading / success / error / empty, 재시도 버튼 |
 | 5. 폼 | `js/app.js` — `validators`, input 이벤트 즉시 검증, submit 전체 검사, `renderFormField()`, `aria-invalid` |
@@ -52,7 +52,9 @@
 
 아래는 설명을 위한 가상 코드가 아니라 [js/app.js](js/app.js)에 있는 실행 코드의 발췌입니다. 전체 소스는 링크에서 확인할 수 있습니다.
 
-#### #2 다크 모드 · 테마 저장 및 복원
+#### #2 다크 모드 · 클래스 토글 및 테마 저장·복원
+
+`state.theme`가 테마의 유일한 기준입니다. 버튼을 클릭하면 상태를 바꾸고 `localStorage`에 저장한 뒤 `renderTheme()`를 호출합니다. `root.classList.toggle('dark', isDark)`가 `<html>` 요소의 `dark` 클래스를 추가 또는 제거하고, 과제에서 지정한 `data-theme` 속성도 동일한 상태로 동기화합니다. CSS의 `:root.dark, [data-theme="dark"]`가 같은 변수 집합을 적용하므로 두 가지 표현이 서로 다른 테마를 만들지 않습니다. 새로고침할 때 `readTheme()`로 저장한 상태를 복원합니다.
 
 ```js
 const readTheme = () => {
@@ -60,9 +62,12 @@ const readTheme = () => {
   catch { return 'light'; }
 };
 const renderTheme = () => {
-  document.documentElement.dataset.theme = state.theme;
-  themeIcon.textContent = state.theme === 'dark' ? '☀' : '☾';
-  themeToggle.setAttribute('aria-label', state.theme === 'dark' ? '라이트 모드 켜기' : '다크 모드 켜기');
+  const isDark = state.theme === 'dark';
+  const root = document.documentElement;
+  root.classList.toggle('dark', isDark);
+  root.dataset.theme = isDark ? 'dark' : 'light';
+  themeIcon.textContent = isDark ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', isDark ? '라이트 모드 켜기' : '다크 모드 켜기');
 };
 themeToggle.addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
@@ -611,7 +616,7 @@ form.addEventListener('submit', (event) => {
 | 시맨틱 HTML | header, nav, main, section, article, footer |
 | 반응형 레이아웃 | 모바일 퍼스트 · 768px / 1024px 브레이크포인트 · Flexbox와 Grid |
 | 모바일 메뉴 | 메뉴 클릭 → `state.menuOpen` → `classList.toggle('active')` |
-| 다크 모드 | CSS 변수 · `data-theme="dark"` · localStorage 설정 유지 |
+| 다크 모드 | `classList.toggle('dark', isDark)` · `data-theme="dark"` 동기화 · CSS 변수 · localStorage 설정 유지 |
 | 앵커 및 스크롤 | `scrollIntoView()` · 헤더 60px · 상단 이동 버튼 300px |
 | 스크롤 애니메이션 | IntersectionObserver · threshold 0.2 |
 | 비동기 API | fetch · async/await · try/catch · GitHub 공개 저장소 렌더링 |
@@ -693,9 +698,9 @@ projectFilters.addEventListener('click', (event) => {
 
 ### 동작 흐름과 화면 예시
 
-- **초기 테마:** DOM 파싱 이후 `js/app.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`으로 `data-theme`와 버튼 아이콘을 갱신합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
+- **초기 테마:** DOM 파싱 이후 `js/app.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`에서 `classList.toggle('dark', isDark)`로 루트 클래스를 전환하고 `data-theme`와 버튼 아이콘을 동시에 동기화합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
 - **시맨틱 HTML과 접근성:** `header`, `nav`, `main`, `section`, `article`, `footer`로 문서의 구조와 역할을 명시해 보조 기술과 탐색에 도움이 되도록 했습니다. 본문 바로가기 링크, 메뉴의 `aria-expanded`, 필터의 `aria-pressed`, 폼의 `aria-invalid`, 오류·상태 영역의 `aria-live`로 현재 상태를 전달합니다.
-- **CSS 변수:** `:root`에서 `--bg`와 `--surface`는 배경·카드, `--text`와 `--muted`는 본문·보조 글자, `--brand`는 강조 색상, `--font`는 글꼴을 의미하도록 역할별로 이름을 지정했습니다. 다크 모드는 `[data-theme="dark"]`에서 색상 변수만 재정의하므로 개별 카드의 색상을 중복 관리하지 않아도 됩니다.
+- **CSS 변수:** `:root`에서 `--bg`와 `--surface`는 배경·카드, `--text`와 `--muted`는 본문·보조 글자, `--brand`는 강조 색상, `--font`는 글꼴을 의미하도록 역할별로 이름을 지정했습니다. 다크 모드는 `:root.dark, [data-theme="dark"]`에서 같은 색상 변수를 재정의하므로 개별 카드의 색상을 중복 관리하지 않아도 됩니다.
 - **부드러운 스크롤:** 메뉴 링크 클릭 시 `scrollIntoView()`로 해당 구역에 이동하고 메뉴를 닫습니다. 스크롤 60px부터 헤더 배경이 변경되고 300px부터 상단 이동 버튼을 표시합니다. 화면에 들어온 요소는 IntersectionObserver가 감지해 `.visible`을 추가합니다.
 - **비동기 API 처리:** `loadProjects()` → loading 렌더링 → `fetch()` → HTTP 성공 여부 검사 → JSON 배열 검사 → `filter()`로 포크·보관 저장소 제외 → `state.projects`와 `state.projectStatus` 변경 → 필터와 카드 렌더링. 네트워크 실패·HTTP 오류·응답 형식 오류·12초 제한 초과는 error 상태로 전환합니다.
 - **배열 처리:** `map()`과 `Set`으로 중복 없는 언어 목록을 만들고, `filter()`로 선택한 언어의 프로젝트만 남깁니다. `map()`으로 각각의 저장소 이름, 설명, 언어, 별 개수, GitHub 링크를 포함한 카드 HTML을 생성한 뒤 `join('')`과 `innerHTML`로 카드 영역에 표시합니다. `forEach()`는 입력 필드 이벤트 등록·검증과 관찰 요소 처리에 사용합니다. 실제 배포 화면에서는 공개 저장소 7개 중 Python을 선택했을 때 2개가 표시되는 것을 확인했습니다(검증 당시 기준).

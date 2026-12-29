@@ -30,9 +30,12 @@ const form = document.querySelector('#contact-form');
 
 // 1. 테마 상태 → 전체 CSS 변수와 버튼 화면 변경
 const renderTheme = () => {
-  document.documentElement.dataset.theme = state.theme;
-  themeIcon.textContent = state.theme === 'dark' ? '☀' : '☾';
-  themeToggle.setAttribute('aria-label', state.theme === 'dark' ? '라이트 모드 켜기' : '다크 모드 켜기');
+  const isDark = state.theme === 'dark';
+  const root = document.documentElement;
+  root.classList.toggle('dark', isDark);
+  root.dataset.theme = isDark ? 'dark' : 'light';
+  themeIcon.textContent = isDark ? '☀' : '☾';
+  themeToggle.setAttribute('aria-label', isDark ? '라이트 모드 켜기' : '다크 모드 켜기');
 };
 themeToggle.addEventListener('click', () => {
   state.theme = state.theme === 'dark' ? 'light' : 'dark';
