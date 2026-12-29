@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="ko">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Codyssey 동작 검증</title><link rel="stylesheet" href="verification.css"><script defer src="verification.js"></script></head>
+<body>
+<main>
+<h1>Codyssey 동작 검증</h1>
+<p>제출용 포트폴리오와 같은 HTML·CSS·JavaScript를 모바일 뷰포트에서 실행합니다. API 예외 테스트만 별도 응답을 사용하며, 포트폴리오 본체와 실제 GitHub API에는 영향을 주지 않습니다.</p>
+<div class="actions"><button id="run" type="button">전체 검증 실행</button><button data-case="live" type="button">실제 모바일</button><button data-case="loading" type="button">로딩 테스트</button><button data-case="error" type="button">403 오류 테스트</button><button data-case="empty" type="button">빈 응답 테스트</button></div>
+<p id="mode" role="status">실제 모바일 화면</p>
+<ol id="results" aria-live="polite"></ol>
+<div class="preview"><iframe id="preview" title="390px 모바일 포트폴리오 미리보기" width="390" height="844" src="../index.html"></iframe></div>
+</main>
+</body></html>

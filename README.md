@@ -18,16 +18,16 @@
 
 ## 코디세이 과제 평가 근거 · 15개 항목
 
-[배포 페이지](https://ricecake132.github.io/codyssey-portfolio/) · [HTML](index.html) · [CSS](css/style.css) · **[JavaScript (app.js)](app.js)**
+[배포 페이지](https://ricecake132.github.io/codyssey-portfolio/) · [HTML](index.html) · [CSS](css/style.css) · **[JavaScript (js/app.js)](js/app.js)**
 
 | 항목 | 실제 구현 위치 및 설계 이유 |
 | :--- | :--- |
 | 1. 반응형 | `index.html` viewport, `css/style.css`의 768px·1024px 미디어쿼리 |
-| 2. 다크 모드 | `app.js` — `readTheme()`, `renderTheme()`, `localStorage.getItem()`, `localStorage.setItem()`, `data-theme` 갱신 |
-| 3. UX 인터랙션 | `app.js` — `renderMenu()`, `classList.toggle('active')`, `scrollIntoView()`, `handleScroll()`, `scrollTo()`, IntersectionObserver |
-| 4. API | `app.js` — `loadProjects()`, `renderProjects()`: loading / success / error / empty, 재시도 버튼 |
-| 5. 폼 | `app.js` — `validators`, input 이벤트 즉시 검증, submit 전체 검사, `renderFormField()`, `aria-invalid` |
-| 6. 파일 분리 | `index.html`, `css/style.css`, 루트 `app.js`. HTML의 `<script defer src="app.js"></script>`로 로드 |
+| 2. 다크 모드 | `js/app.js` — `readTheme()`, `renderTheme()`, `localStorage.getItem()`, `localStorage.setItem()`, `data-theme` 갱신 |
+| 3. UX 인터랙션 | `js/app.js` — `renderMenu()`, `classList.toggle('active')`, `scrollIntoView()`, `handleScroll()`, `scrollTo()`, IntersectionObserver |
+| 4. API | `js/app.js` — `loadProjects()`, `renderProjects()`: loading / success / error / empty, 재시도 버튼 |
+| 5. 폼 | `js/app.js` — `validators`, input 이벤트 즉시 검증, submit 전체 검사, `renderFormField()`, `aria-invalid` |
+| 6. 파일 분리 | `index.html`, `css/style.css`, `js/app.js`. HTML의 `<script defer src="js/app.js"></script>`로 로드 |
 | 7. 시맨틱 HTML | `header`, `nav`, `main`, `section`, `article`, `footer`, 접근성 속성 |
 | 8. CSS 변수 | `:root`의 색상, 폰트, 간격 변수와 다크 모드 재정의 |
 | 9. addEventListener | HTML과 동작을 분리하고 고정 요소에는 한 번만 등록, 동적 필터는 이벤트 위임으로 중복 방지 |
@@ -46,7 +46,7 @@
 
 ### JavaScript 실제 구현 발췌 (#2–#5)
 
-아래는 설명을 위한 가상 코드가 아니라 [app.js](app.js)에 있는 실행 코드의 발췌입니다. 전체 소스는 링크에서 확인할 수 있습니다.
+아래는 설명을 위한 가상 코드가 아니라 [js/app.js](js/app.js)에 있는 실행 코드의 발췌입니다. 전체 소스는 링크에서 확인할 수 있습니다.
 
 #### #2 다크 모드 · 테마 저장 및 복원
 
@@ -628,14 +628,14 @@ form.addEventListener('submit', (event) => {
 
 #### 1. 이벤트 연결 — `addEventListener`를 사용하는 이유
 
-HTML에 `onclick` 같은 인라인 이벤트를 넣지 않고, `app.js`에서 `addEventListener()`로 연결했습니다. HTML은 문서 구조를, JavaScript는 동작을 담당하도록 분리하기 위해서입니다. 같은 요소의 기존 이벤트 처리기를 덮어쓰지 않고 여러 이벤트 유형을 독립적으로 처리할 수 있어 기능을 추가하거나 수정하기도 쉽습니다.
+HTML에 `onclick` 같은 인라인 이벤트를 넣지 않고, `js/app.js`에서 `addEventListener()`로 연결했습니다. HTML은 문서 구조를, JavaScript는 동작을 담당하도록 분리하기 위해서입니다. 같은 요소의 기존 이벤트 처리기를 덮어쓰지 않고 여러 이벤트 유형을 독립적으로 처리할 수 있어 기능을 추가하거나 수정하기도 쉽습니다.
 
-- `<script defer src="app.js">`로 DOM 파싱 후 스크립트를 실행합니다. 테마 버튼, 햄버거 버튼, 스크롤, 폼 이벤트는 초기 실행 시 각각 한 번 등록합니다.
+- `<script defer src="js/app.js">`로 DOM 파싱 후 스크립트를 실행합니다. 테마 버튼, 햄버거 버튼, 스크롤, 폼 이벤트는 초기 실행 시 각각 한 번 등록합니다.
 - 렌더링 함수 안에서 고정 요소의 리스너를 반복 등록하지 않습니다. 특히 언어 필터는 부모 요소 `#project-filters`에 클릭 리스너를 한 번 등록하는 **이벤트 위임** 방식입니다. `event.target.closest('[data-filter]')`로 누른 버튼을 찾으므로 필터 버튼의 DOM이 다시 만들어져도 리스너를 중복 등록할 필요가 없습니다.
 - API 오류 화면의 '다시 시도' 버튼은 새로 생성될 때만 리스너를 연결합니다. 다음 렌더링에서 기존 오류 영역을 비워 이전 버튼과 리스너가 함께 제거됩니다.
 - 스크롤 리스너는 `{ passive: true }`로 등록하고, IntersectionObserver는 한 번 나타난 요소를 `unobserve()`하여 불필요한 반복 관찰을 줄입니다.
 
-`app.js`의 이벤트 위임 코드:
+`js/app.js`의 이벤트 위임 코드:
 
 ```js
 projectFilters.addEventListener('click', (event) => {
@@ -659,7 +659,7 @@ projectFilters.addEventListener('click', (event) => {
 
 #### 3. STATE — 상태관리 객체를 중앙에서 관리하는 이유
 
-`app.js`의 `const state` 객체가 테마, 모바일 메뉴, API 데이터와 요청 상태, 언어 필터, 입력 검증 결과를 중앙에서 관리합니다.
+`js/app.js`의 `const state` 객체가 테마, 모바일 메뉴, API 데이터와 요청 상태, 언어 필터, 입력 검증 결과를 중앙에서 관리합니다.
 
 | 상태 속성 | 관리 대상 | 갱신 함수 |
 | :--- | :--- | :--- |
@@ -689,7 +689,7 @@ projectFilters.addEventListener('click', (event) => {
 
 ### 동작 흐름과 화면 예시
 
-- **초기 테마:** DOM 파싱 이후 `app.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`으로 `data-theme`와 버튼 아이콘을 갱신합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
+- **초기 테마:** DOM 파싱 이후 `js/app.js`에서 `readTheme()`가 `localStorage`를 읽어 `state.theme`를 초기화합니다. 저장값이 없거나 접근할 수 없으면 light를 사용하고, `renderTheme()`으로 `data-theme`와 버튼 아이콘을 갱신합니다. 테마를 바꾸면 설정을 저장하여 다음 접속 시 복원합니다.
 - **시맨틱 HTML과 접근성:** `header`, `nav`, `main`, `section`, `article`, `footer`로 문서의 구조와 역할을 명시해 보조 기술과 탐색에 도움이 되도록 했습니다. 본문 바로가기 링크, 메뉴의 `aria-expanded`, 필터의 `aria-pressed`, 폼의 `aria-invalid`, 오류·상태 영역의 `aria-live`로 현재 상태를 전달합니다.
 - **CSS 변수:** `:root`에서 `--bg`와 `--surface`는 배경·카드, `--text`와 `--muted`는 본문·보조 글자, `--brand`는 강조 색상, `--font`는 글꼴을 의미하도록 역할별로 이름을 지정했습니다. 다크 모드는 `[data-theme="dark"]`에서 색상 변수만 재정의하므로 개별 카드의 색상을 중복 관리하지 않아도 됩니다.
 - **부드러운 스크롤:** 메뉴 링크 클릭 시 `scrollIntoView()`로 해당 구역에 이동하고 메뉴를 닫습니다. 스크롤 60px부터 헤더 배경이 변경되고 300px부터 상단 이동 버튼을 표시합니다. 화면에 들어온 요소는 IntersectionObserver가 감지해 `.visible`을 추가합니다.
@@ -726,10 +726,12 @@ codyssey-portfolio/
 ├── index.html          # 시맨틱 구조와 콘텐츠
 ├── css/
 │   └── style.css       # 디자인, 반응형, 다크 모드
-├── app.js              # 이벤트, STATE, DOM 렌더링, GitHub API 및 폼 검증
+├── js/
+│   └── app.js          # 이벤트, STATE, DOM 렌더링, GitHub API 및 폼 검증
 ├── images/
 │   └── favicon.svg     # 브라우저 탭 아이콘
 ├── screenshots/        # 제출용 실제 배포 화면
+├── tests/              # 모바일/비동기 예외 상태 검증 (페이지 본체와 분리)
 └── README.md           # 미션 설명, 설계 근거, 실행 및 배포 방법
 ```
 
@@ -746,6 +748,10 @@ VS Code로 폴더를 열고 `index.html`을 **Open with Live Server**로 실행�
 - 포크·보관 저장소를 제외하며 공개 저장소 최대 100개를 표시합니다.
 - 비인증 GitHub API는 일반적으로 IP당 시간당 60회 제한이 있으므로 요청 실패 시 재시도 UI를 표시합니다.
 - 문의 폼은 실제 이메일 전송 없이 유효성 검사 성공 여부를 표시합니다.
+
+### 브라우저 검증 방법
+
+[검증 페이지](https://ricecake132.github.io/codyssey-portfolio/tests/verification.html)에서 모바일 너비 390px로 동일한 포트폴리오를 띄워 햄버거 메뉴, 앵커, 스크롤 탑, 헤더 상태를 확인할 수 있습니다. API 예외 검증은 테스트 iframe에만 403·빈 배열·지연 응답을 주입하며, 본체의 GitHub API 코드는 그대로 유지합니다. 테스트 페이지와 스크립트는 `tests/`에 별도로 두었습니다.
 
 ### 화면 캡처 및 제출 확인
 
