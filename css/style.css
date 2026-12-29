@@ -131,3 +131,26 @@
 .volunteer-list li>span{flex-shrink:0;font-weight:750;color:var(--brand);white-space:nowrap}
 @media(min-width:768px){.volunteer-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px 24px}}
 @media(max-width:420px){.volunteer-list li{flex-wrap:wrap;gap:4px}}
+
+/* Preserve the complete source research record; galleries expand separately. */
+.archive-work-grid{align-items:start}
+.archive-project .work-body h4{font-size:21px;line-height:1.4;margin:0;word-break:keep-all;overflow-wrap:anywhere}
+.archive-project-block{display:grid;gap:9px;padding:12px 0;border-top:1px solid var(--border)}
+.archive-project-block p{min-height:0;margin:0}
+.archive-project-block a,.supplementary-records a{color:var(--brand);text-decoration:underline;text-underline-offset:2px}
+.archive-project .archive-cover img{height:220px;object-fit:contain}
+.archive-cover figcaption{line-height:1.5;padding:0 12px 12px}
+.archive-gallery{border:1px solid var(--border);border-radius:9px;background:var(--surface-alt);padding:9px 11px}
+.archive-gallery summary{cursor:pointer;color:var(--brand);font-weight:650;font-size:13px}
+.archive-gallery-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin-top:12px}
+.archive-gallery-grid figure{margin:0;min-width:0;background:#fff;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.archive-gallery-grid img{height:145px;width:100%;object-fit:contain;padding:7px}
+.archive-gallery-grid figcaption{padding:7px;background:var(--surface);font-size:11px;color:var(--muted);line-height:1.5}
+.supplementary-records{margin-top:20px}
+.record-table-wrap{overflow-x:auto;max-width:100%}
+.record-table{width:100%;border-collapse:collapse;font-size:13px;line-height:1.65}
+.record-table th,.record-table td{padding:12px 9px;border-bottom:1px solid var(--border);text-align:left;vertical-align:top}
+.record-table th{background:var(--surface-alt);color:var(--text)}
+.record-table td:first-child{min-width:102px}
+.record-table td:last-child,.record-table th:last-child{white-space:nowrap}
+@media(max-width:420px){.record-table th,.record-table td{padding:9px 5px;font-size:12px}.record-table td:first-child{min-width:83px}}
