@@ -106,3 +106,16 @@
 .recent-work-grid .work-visual{background:#fff}
 .recent-work-grid .work-visual figcaption{background:var(--surface-alt);padding:8px 12px}
 @media(min-width:1024px){.recent-work-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.recent-work-grid .work-visual img{height:220px}}
+
+
+/* Institution identity: genuine logo assets from the academic portfolio. */
+.experience-list .institution-entry{display:grid;grid-template-columns:48px minmax(0,1fr);align-items:start;gap:14px;border-left:0;padding:0 0 17px}
+.experience-list .institution-entry:not(:last-child){border-bottom:1px solid var(--border);margin-bottom:17px}
+.experience-list .institution-entry:last-child{padding-bottom:0}
+.experience-list .institution-entry::before{display:none}
+.institution-logo{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border:1px solid var(--border);border-radius:10px;background:#fff;padding:5px;flex-shrink:0;overflow:hidden}
+.institution-logo img{width:100%;height:100%;object-fit:contain}
+.institution-copy{min-width:0}
+.profile-institution{display:flex;align-items:center;gap:7px}
+.profile-institution img{width:24px;height:24px;object-fit:contain;background:#fff;border-radius:5px;padding:2px;flex-shrink:0}
+@media(max-width:420px){.experience-list .institution-entry{grid-template-columns:42px minmax(0,1fr);gap:11px}.institution-logo{width:42px;height:42px}}
